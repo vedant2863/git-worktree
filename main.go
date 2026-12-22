@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"log"
 	"net/http"
+	"os"
 )
 
 func healthHandler(w http.ResponseWriter, r *http.Request) {
@@ -15,10 +16,16 @@ func healthHandler(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-func main() {
-	http.HandleFunc("/health", healthHandler)
-	http.HandleFunc("/tasks", tasksHandler)
 
-	log.Println("Server running on port 8080")
-	log.Fatal(http.ListenAndServe(":8080", nil))
+func main() {
+    http.HandleFunc("/health", healthHandler)
+    http.HandleFunc("/tasks", tasksHandler)
+
+    port := os.Getenv("PORT")
+    if port == "" {
+        port = "8080"
+    }
+
+    log.Println("Server running on port", port)
+    log.Fatal(http.ListenAndServe(":"+port, nil))
 }
